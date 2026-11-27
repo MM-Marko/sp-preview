@@ -171,3 +171,15 @@ a.press__item:hover img { opacity: 1; filter: none; }
 .stat-grid--home .stat--lead { grid-column: 1 / -1; }
 @media (min-width: 64rem) { .stat-grid--home .stat--lead { grid-column: span 5; } }
 @media (max-width: 63.99rem) { .hero__copy { min-block-size: min(40svh, 340px); } .hero__grid { padding-block-start: 112px; } }
+
+/* Hero form overlaps into the next section on desktop, so the hero doesn't stretch to the form's height. */
+@media (min-width: 64rem) {
+  .hero { overflow: visible; z-index: 1; }
+  .hero__media { clip-path: inset(0); }
+  .hero__grid { align-items: start; min-block-size: 0; padding-block: 176px 112px; }
+  .hero__copy { align-content: start; align-self: center; }
+  .hero__form { margin-block-end: -400px; position: relative; }
+  .hero + .section .press-wrap { padding-inline-end: calc(460px + var(--sp-16)); grid-template-columns: 1fr; gap: var(--sp-4); }
+  .hero + .section { min-block-size: 440px; padding-block: var(--sp-12) var(--sp-16); }
+  .hero + .section .press { flex-wrap: wrap; justify-content: flex-start; gap: var(--sp-3) var(--sp-6); }
+}

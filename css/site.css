@@ -213,3 +213,24 @@ html.menu-open { overflow: hidden; }
 .mega__group { margin-block-start: var(--sp-6); }
 .m-sub__all { display: flex; align-items: center; min-block-size: 44px; color: var(--gold-300); font-size: .9375rem; }
 .mega__group--before { margin-block-end: var(--sp-6); }
+
+/* Proof line beside the logo, separated by a fine gold rule */
+.brand-tag { display: flex; align-items: center; gap: var(--sp-3); margin: 0 0 0 calc(var(--sp-6) * -1 + var(--sp-3)); max-inline-size: 17ch; font-size: .6875rem; line-height: 1.35; letter-spacing: .02em; color: var(--text-on-dark-muted); }
+.brand-tag::before { content: ""; flex: none; align-self: stretch; inline-size: 1px; min-block-size: 32px; background: rgba(201, 164, 113, .55); }
+@media (min-width: 64rem) { .brand-tag { margin-inline-start: 0; max-inline-size: 19ch; font-size: .8125rem; color: var(--text-on-dark); } .brand-tag::before { min-block-size: 44px; } }
+[dir="rtl"] .brand-tag { margin: 0 calc(var(--sp-6) * -1 + var(--sp-3)) 0 0; }
+
+/* AI summary sits under Follow us in the footer brand column */
+.footer-brand .ai-summary { display: grid; gap: 0; padding: 0; border: 0; margin-block-start: var(--sp-2); }
+.footer-brand .ai-summary__title { color: var(--gold-300); letter-spacing: .14em; margin-block: var(--sp-2) var(--sp-4); }
+.footer-brand .ai-btn { inline-size: 44px; block-size: 44px; }
+.footer-brand .ai-btn .icon { inline-size: 18px; block-size: 18px; }
+.footer-brand .ai-summary__list { gap: var(--sp-2); }
+/* 1024–1279 px: tighter header so the proof line, nav and search all fit */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .mainbar__inner { gap: var(--sp-4); }
+  .brand img { inline-size: 132px; }
+  .brand-tag { max-inline-size: 15ch; font-size: .75rem; }
+  .mainnav__list { gap: 0; }
+  .search { inline-size: 168px; flex: none; }
+}
