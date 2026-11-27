@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style guide · S&P prototype</title>
+  <meta name="description" content="Design tokens and components for the S&P polish.">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Prototype: GTM is intentionally NOT loaded here. Production keeps GTM-NQWGNWB exactly where it is today. -->
+  <link rel="preload" href="/sp-preview/fonts/EBGaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/sp-preview/fonts/IBMPlexSans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/sp-preview/css/fonts.css">
+  <link rel="stylesheet" href="/sp-preview/css/tokens.css">
+  <link rel="stylesheet" href="/sp-preview/css/base.css">
+  <link rel="stylesheet" href="/sp-preview/css/site.css">
+  <link rel="icon" href="/sp-preview/img/logo-dark.svg" type="image/svg+xml">
+  <script src="/sp-preview/js/site.js" defer></script>
+</head>
+<body class="page-styleguide">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<link rel="stylesheet" href="/sp-preview/css/styleguide.css">
+<header class="surface-deep sg-head on-dark">
+  <div class="container sg-head__inner">
+    <img src="/sp-preview/img/logo-white.svg" alt="Savory & Partners" width="150" height="66">
+    <div>
+      <span class="eyebrow eyebrow--gold">Chunk 1 · Foundation</span>
+      <h1 class="sg-head__title">Style guide</h1>
+      <p class="muted">Every colour, type size and component the polished site uses. Tokens live in <code>/css/tokens.css</code>.</p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Colour -->
+  <section class="section surface-ivory">
+    <div class="container">
+      <div class="section-title"><span class="eyebrow eyebrow--gold">Colour</span><h2>Brand palette, with depth</h2></div>
+      <p class="muted prose">No new hues. The dark ladder uses the four navies already on the site; light surfaces are whites tinted with the brand gold. Ratios are WCAG contrast for the text shown.</p>
+
+      <h3 class="sg-sub">Dark ladder</h3>
+      <div class="sg-swatches">
+        <div class="sg-swatch" style="--c:#011c2b;color:#fff"><b>navy-950</b><span>#011C2B</span><small>top bar, footer · white 17.5:1</small></div>
+        <div class="sg-swatch" style="--c:#021a29;color:#fff"><b>navy-900</b><span>#021A29</span><small>section step</small></div>
+        <div class="sg-swatch" style="--c:#052131;color:#fff"><b>navy-850</b><span>#052131</span><small>section step · white 16.6:1</small></div>
+        <div class="sg-swatch" style="--c:#06324b;color:#fff"><b>navy-800</b><span>#06324B</span><small>brand navy · white 13.4:1</small></div>
+        <div class="sg-swatch" style="--c:var(--surface-hero);color:#fff"><b>hero surface</b><span>radial, navy-700 → 850</span><small>hero, CTA bands</small></div>
+      </div>
+
+      <h3 class="sg-sub">Gold</h3>
+      <div class="sg-swatches">
+        <div class="sg-swatch" style="--c:#c9a471;color:#011c2b"><b>gold-500</b><span>#C9A471</span><small>fills, rules · navy text 7.5:1</small></div>
+        <div class="sg-swatch" style="--c:#e6d3b3;color:#011c2b"><b>gold-300</b><span>#E6D3B3</span><small>eyebrow on dark</small></div>
+        <div class="sg-swatch" style="--c:#886534;color:#fff"><b>gold-ink</b><span>#886534</span><small>gold text on light · 5.3:1</small></div>
+      </div>
+
+      <h3 class="sg-sub">Light surfaces</h3>
+      <div class="sg-swatches">
+        <div class="sg-swatch sg-swatch--light" style="--c:#fbf9f5"><b>ivory</b><span>#FBF9F5</span><small>page base · navy 12.8:1</small></div>
+        <div class="sg-swatch sg-swatch--light" style="--c:#f7f2eb"><b>parchment</b><span>#F7F2EB</span><small>cards, reading sections · 12.0:1</small></div>
+        <div class="sg-swatch sg-swatch--light" style="--c:#ffffff"><b>white</b><span>#FFFFFF</span><small>fields, raised cards</small></div>
+      </div>
+      <p class="small muted sg-note">Replaces four near-identical greys (#F6F6F6, #F3F4F6, #F5F5F5, #F0F0F0) and fixes gold-on-white text (was 2.33:1) and white-on-gold buttons (was 2.33:1).</p>
+    </div>
+  </section>
+
+  <!-- Type -->
+  <section class="section surface-white hairline-top">
+    <div class="container">
+      <div class="section-title"><span class="eyebrow eyebrow--gold">Typography</span><h2>Two families, one scale</h2></div>
+      <p class="muted prose">EB Garamond for headings, IBM Plex Sans for everything else. Both are self-hosted variable fonts (108 KB in total) with size-matched fallbacks, so nothing shifts while they load. Figures are lining throughout.</p>
+      <div class="sg-type">
+        <div class="sg-type__row"><span class="sg-type__meta">Display · 36→56</span><p class="display">Apply for Second Citizenship</p></div>
+        <div class="sg-type__row"><span class="sg-type__meta">H2 · 28→40</span><p class="h2">Why Savory and Partners?</p></div>
+        <div class="sg-type__row"><span class="sg-type__meta">H3 · 22→28</span><p class="h3">Grenada citizenship by investment</p></div>
+        <div class="sg-type__row"><span class="sg-type__meta">H4 · 18→22</span><p class="h4">We start by understanding your unique needs</p></div>
+        <div class="sg-type__row"><span class="sg-type__meta">Eyebrow · 12</span><p class="eyebrow eyebrow--gold">15 years of guiding families to a second citizenship</p></div>
+        <div class="sg-type__row"><span class="sg-type__meta">Body L · 18</span><p class="lead">Open the world’s borders with a second passport or residency by investment.</p></div>
+        <div class="sg-type__row"><span class="sg-type__meta">Body · 16</span><p>Savory &amp; Partners is a family-owned British firm trusted by governments and recognised as a leader in global wealth mobility. We guide high-net-worth individuals and families through citizenship and residency by investment programs.</p></div>
+        <div class="sg-type__row"><span class="sg-type__meta">Small · 14</span><p class="small muted">Visa rules change. Check with the destination’s authorities before you travel.</p></div>
+        <div class="sg-type__row"><span class="sg-type__meta">Numbers</span><p class="h3">+971 (0) 4 430 17 17 · €250,000 · 12,000+</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Buttons -->
+  <section class="section surface-ivory hairline-top">
+    <div class="container">
+      <div class="section-title"><span class="eyebrow eyebrow--gold">Buttons</span><h2>One shape, three kinds</h2></div>
+      <div class="sg-row">
+        <a class="btn" href="#">Apply for citizenship</a>
+        <a class="btn btn--secondary" href="#">Download brochure</a>
+        <a class="btn btn--text" href="#">Read more</a>
+      </div>
+      <div class="sg-row surface-navy sg-dark on-dark">
+        <a class="btn" href="#">Enquire now</a>
+        <a class="btn btn--secondary" href="#">Download brochure</a>
+        <a class="btn btn--text" href="#" style="--btn-fg:#fff">Read more</a>
+      </div>
+      <p class="small muted sg-note">48 px tall, 2 px corners, navy text on gold (7.5:1). Focus ring: tab through to see it.</p>
+    </div>
+  </section>
+
+  <!-- Cards & stats -->
+  <section class="section surface-white hairline-top">
+    <div class="container">
+      <div class="section-title"><span class="eyebrow eyebrow--gold">Cards</span><h2>Stats, programmes, articles</h2></div>
+      <div class="stat-grid reveal">
+        <div class="stat"><span class="stat__label">Clients approved</span><span class="stat__value">12,000+</span></div>
+        <div class="stat"><span class="stat__label">Proven expertise</span><span class="stat__value">15+ Years</span></div>
+        <div class="stat"><span class="stat__label">Languages spoken</span><span class="stat__value">21</span></div>
+        <div class="stat"><span class="stat__label">Acceptance rate</span><span class="stat__value">100%</span></div>
+      </div>
+      <div class="grid grid--3 sg-cards reveal">
+        <a class="card card--link" href="#">
+          <div class="card__media"><img src="https://cdn.sanity.io/images/yigz6hc1/new_production/fb65eb3a4de855e3ecd12886574577ce9c6ac49d-5090x3400.jpg?auto=format&fit=max&q=75&w=640" alt="Harbour in St George’s, Grenada" loading="lazy" width="640" height="427"></div>
+          <span class="badge badge--open">Open</span>
+          <h3 class="h4 sg-card-title">Grenada</h3>
+          <p class="small muted">Citizenship by investment · starting from $235,000</p>
+        </a>
+        <div class="card">
+          <span class="badge badge--changing">Changing</span>
+          <h3 class="h4 sg-card-title">Saint Kitts and Nevis</h3>
+          <p class="small muted">Phase-out announced 13 Nov 2026. Applications remain open until a deadline is set.</p>
+        </div>
+        <div class="card card--parchment">
+          <span class="badge badge--closed">Closed</span>
+          <h3 class="h4 sg-card-title">Spain golden visa</h3>
+          <p class="small muted">Closed on 3 April 2025.</p>
+        </div>
+      </div>
+      <div class="sg-row"><span class="badge badge--open">Open</span><span class="badge badge--changing">Changing</span><span class="badge badge--closed">Closed</span><span class="badge badge--upcoming">Upcoming</span></div>
+    </div>
+  </section>
+
+  <!-- Forms & accordion -->
+  <section class="section surface-parchment hairline-top">
+    <div class="container grid grid--2">
+      <div>
+        <div class="section-title"><span class="eyebrow eyebrow--gold">Form fields</span><h2>Inputs</h2></div>
+        <form class="sg-form" onsubmit="return false">
+          <div class="field"><label for="f1">First name <span class="req" aria-hidden="true">*</span></label><input class="input" id="f1" autocomplete="given-name" placeholder="e.g. Sara"></div>
+          <div class="field"><label for="f2">Program interest</label><select class="select" id="f2"><option>Citizenship by investment</option><option>Residency by investment</option></select></div>
+          <div class="field"><label for="f3">Message</label><textarea class="textarea" id="f3"></textarea></div>
+          <p class="small muted">Styling target for the Salesforce form theme. The real form embed is unchanged.</p>
+        </form>
+      </div>
+      <div>
+        <div class="section-title"><span class="eyebrow eyebrow--gold">Accordion</span><h2>Our process</h2></div>
+        <div class="accordion">
+          <details><summary>1. We start by understanding your unique needs</summary><div class="accordion__body">The first step is always about understanding you. We’ll sit down for a detailed conversation to explore your needs and help you select the ideal programme for your situation.</div></details>
+          <details><summary>2. We carry out a thorough pre-approval check</summary><div class="accordion__body">Before moving forward, our compliance team conducts a detailed due diligence check to ensure everything is in place.</div></details>
+          <details><summary>3. We guide you through the entire application process</summary><div class="accordion__body">From gathering the necessary documents to submitting the final paperwork, we handle every detail of the application.</div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Icon buttons / AI summary preview -->
+  <section class="section surface-deep on-dark">
+    <div class="container">
+      <div class="section-title"><span class="eyebrow eyebrow--gold">Icon buttons</span><h2>Round, 44 px, one stroke</h2></div>
+      <div class="sg-row">
+        <a class="icon-btn" href="#" aria-label="Example icon button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="icon-btn" href="#" aria-label="Phone"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+        <a class="icon-btn" href="#" aria-label="Email"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+      </div>
+      <p class="small muted sg-note">The AI summary row (chunk 2) uses this shape with monochrome assistant marks.</p>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
