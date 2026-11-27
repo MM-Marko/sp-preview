@@ -204,3 +204,12 @@ html.menu-open { overflow: hidden; }
 .wa-float:hover { transform: translateY(-2px); }
 @media (min-width: 48rem) { .wa-float { inset-inline-end: 24px; inset-block-end: 24px; } }
 /* Production note: move the reCAPTCHA badge (bottom-right) to the inline notice so it no longer sits under this button (PRD R7.6). */
+
+/* Category headings that link to a programme type overview */
+.mega__cat--link { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); transition: color var(--dur-fast) var(--ease-out); }
+.mega__cat--link:hover { color: var(--white); }
+.mega__cat-arrow { inline-size: 14px; block-size: 14px; flex: none; opacity: .7; transition: transform var(--dur-fast) var(--ease-out); }
+.mega__cat--link:hover .mega__cat-arrow { transform: translateX(3px); opacity: 1; }
+.mega__group { margin-block-start: var(--sp-6); }
+.m-sub__all { display: flex; align-items: center; min-block-size: 44px; color: var(--gold-300); font-size: .9375rem; }
+.mega__group--before { margin-block-end: var(--sp-6); }
