@@ -234,3 +234,21 @@ html.menu-open { overflow: hidden; }
   .mainnav__list { gap: 0; }
   .search { inline-size: 168px; flex: none; }
 }
+
+/* Intelligence menu: title column + topic columns of articles */
+.ins { display: grid; grid-template-columns: minmax(0, .8fr) repeat(5, minmax(0, 1fr)); gap: var(--sp-6); }
+.ins__hub { padding-inline-end: var(--sp-4); border-inline-end: 1px solid var(--line-dark); }
+.ins__title { display: flex; align-items: center; gap: var(--sp-2); font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; color: var(--white); padding-block-end: var(--sp-3); margin-block-end: var(--sp-3); border-block-end: 1px solid var(--gold-300); transition: color var(--dur-fast) var(--ease-out); }
+.ins__title:hover { color: var(--gold-300); }
+.ins__title:hover .mega__cat-arrow { transform: translateX(3px); opacity: 1; }
+.ins__hub-list { list-style: none; padding: 0; display: grid; gap: var(--sp-1); }
+.ins__hub-list a { display: block; padding-block: var(--sp-1); font-size: .9375rem; color: var(--text-on-dark-muted); transition: color var(--dur-fast) var(--ease-out); }
+.ins__hub-list a:hover { color: var(--white); }
+.ins__col { display: flex; flex-direction: column; }
+.ins__list { list-style: none; padding: 0; display: grid; gap: var(--sp-1); flex: 1; }
+.ins__link { display: block; padding: var(--sp-2); margin-inline: calc(var(--sp-2) * -1); border-radius: var(--radius-sm); font-size: .9375rem; line-height: 1.4; color: var(--white); transition: background-color var(--dur-fast) var(--ease-out); }
+.ins__link:hover { background: rgba(255, 255, 255, .06); }
+.ins__all { display: inline-flex; white-space: nowrap; align-items: center; gap: var(--sp-2); margin-block-start: var(--sp-5); font-size: var(--fs-eyebrow); letter-spacing: .12em; text-transform: uppercase; font-weight: 500; color: var(--gold-300); transition: color var(--dur-fast) var(--ease-out); }
+.ins__all:hover { color: var(--white); }
+.ins__all:hover .mega__cat-arrow { transform: translateX(3px); opacity: 1; }
+@media (max-width: 79.99rem) { .ins { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ins__hub { border-inline-end: 0; } }

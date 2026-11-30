@@ -57,7 +57,11 @@
             </button>
           </li>
           <li><a class="mainnav__link" href="/sp-preview/what-our-clients-say">Testimonials</a></li>
-          <li><a class="mainnav__link" href="/sp-preview/intelligence/">Intelligence</a></li>
+          <li class="has-panel">
+            <button class="mainnav__link" type="button" aria-expanded="false" aria-controls="panel-intelligence" data-panel-btn>
+              Intelligence <svg class="icon mainnav__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </li>
         </ul>
       </nav>
 
@@ -242,6 +246,38 @@
       </ul>
     </div>
   </div>
+  <div class="panel" id="panel-intelligence" hidden data-panel>
+    <div class="container container--wide">
+      <div class="ins"><div class="ins__hub">
+      <a class="ins__title" href="/sp-preview/intelligence/">Intelligence <svg class="icon mega__cat-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <ul class="ins__hub-list" role="list">
+        <li><a href="/sp-preview/intelligence/passport-index">Passport Index</a></li>
+        <li><a href="/sp-preview/intelligence/programme-status">Programme status</a></li>
+        <li><a href="/sp-preview/news">Programme news</a></li>
+      </ul>
+    </div><div class="ins__col">
+      <p class="mega__cat">Citizenship</p>
+      <ul class="ins__list" role="list"><li><a class="ins__link" href="/sp-preview/blog/caribbean-citizenship-by-investment-comparison">Caribbean citizenship by investment compared</a></li><li><a class="ins__link" href="/sp-preview/blog/due-diligence-in-caribbean-citizenship-by-investment">Due diligence in Caribbean applications</a></li><li><a class="ins__link" href="/sp-preview/blog/turkey-citizenship-investment">Türkiye citizenship by investment</a></li><li><a class="ins__link" href="/sp-preview/blog/what-is-citizenship-by-exceptional-merit">What is citizenship by exceptional merit?</a></li></ul>
+      <a class="ins__all" href="/sp-preview/blog?topic=citizenship">All citizenship articles <svg class="icon mega__cat-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div><div class="ins__col">
+      <p class="mega__cat">Residency</p>
+      <ul class="ins__list" role="list"><li><a class="ins__link" href="/sp-preview/blog/european-golden-visa-programs-2026">European golden visa programmes in 2026</a></li><li><a class="ins__link" href="/sp-preview/blog/greece-permanent-residency-golden-visa">Greece golden visa and permanent residency</a></li><li><a class="ins__link" href="/sp-preview/blog/portugal-golden-visa-program">Portugal golden visa programme</a></li><li><a class="ins__link" href="/sp-preview/blog/difference-between-permanent-and-temporary-residency">Permanent and temporary residency: the difference</a></li></ul>
+      <a class="ins__all" href="/sp-preview/blog?topic=residency">All residency articles <svg class="icon mega__cat-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div><div class="ins__col">
+      <p class="mega__cat">Travel and passports</p>
+      <ul class="ins__list" role="list"><li><a class="ins__link" href="/sp-preview/blog/what-is-passport-index">What is a passport index?</a></li><li><a class="ins__link" href="/sp-preview/blog/whos-who-in-europe-the-differences-between-the-eu-and-schengen-area">The EU and the Schengen area: the difference</a></li><li><a class="ins__link" href="/sp-preview/blog/uk-eta-guide">UK electronic travel authorisation (ETA)</a></li><li><a class="ins__link" href="/sp-preview/blog/etias-and-dual-citizenship">ETIAS and dual citizenship</a></li></ul>
+      <a class="ins__all" href="/sp-preview/blog?topic=travel">All travel articles <svg class="icon mega__cat-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div><div class="ins__col">
+      <p class="mega__cat">Tax</p>
+      <ul class="ins__list" role="list"><li><a class="ins__link" href="/sp-preview/blog/dubai-tax-rate-guide">UAE tax rates explained</a></li><li><a class="ins__link" href="/sp-preview/blog/portugal-nhr-2-tax-regime-expats">Portugal's NHR 2.0 tax regime</a></li><li><a class="ins__link" href="/sp-preview/blog/cyprus-tax-system">How the Cyprus tax system works</a></li><li><a class="ins__link" href="/sp-preview/blog/greece-tax-rates-guide">Greece tax rates</a></li></ul>
+      <a class="ins__all" href="/sp-preview/blog?topic=tax">All tax articles <svg class="icon mega__cat-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div><div class="ins__col">
+      <p class="mega__cat">Living and business</p>
+      <ul class="ins__list" role="list"><li><a class="ins__link" href="/sp-preview/blog/dubai-cost-living-guide">Cost of living in Dubai</a></li><li><a class="ins__link" href="/sp-preview/blog/starting-business-in-dubai">Starting a business in Dubai</a></li><li><a class="ins__link" href="/sp-preview/blog/moving-to-malta-guide">Moving to Malta</a></li><li><a class="ins__link" href="/sp-preview/blog/digital-nomad-visa-programs-guide">Digital nomad visas explained</a></li></ul>
+      <a class="ins__all" href="/sp-preview/blog?topic=living">All living articles <svg class="icon mega__cat-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div></div>
+    </div>
+  </div>
 </header>
 
 <!-- Mobile menu -->
@@ -402,7 +438,15 @@
       </ul>
     </details>
     <a class="m-top" href="/sp-preview/what-our-clients-say">Testimonials</a>
-    <a class="m-top" href="/sp-preview/intelligence/">Intelligence</a>
+    <details class="m-group">
+      <summary>Intelligence</summary>
+      <ul role="list" class="m-links">
+      <li><a href="/sp-preview/intelligence/">Overview</a></li>
+      <li><a href="/sp-preview/intelligence/passport-index">Passport Index</a></li>
+      <li><a href="/sp-preview/intelligence/programme-status">Programme status</a></li>
+      <li><a href="/sp-preview/blog?topic=citizenship">Citizenship articles</a></li><li><a href="/sp-preview/blog?topic=residency">Residency articles</a></li><li><a href="/sp-preview/blog?topic=travel">Travel and passports articles</a></li><li><a href="/sp-preview/blog?topic=tax">Tax articles</a></li><li><a href="/sp-preview/blog?topic=living">Living and business articles</a></li>
+    </ul>
+    </details>
     <a class="m-top" href="/sp-preview/about">About</a>
     <a class="m-top" href="/sp-preview/office">Office</a>
     <a class="m-top" href="/sp-preview/contact">Contact</a>
