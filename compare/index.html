@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>S&amp;P Drafts Compared</title>
+<style>
+  :root { --navy: #06324b; --deep: #011c2b; --gold: #c9a471; --gold-ink: #886534; --ivory: #fbf9f5; --line: rgba(6,50,75,.14); --muted: rgba(6,50,75,.72); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ivory); color: var(--navy); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { background: var(--deep); color: #fff; padding: 16px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; position: sticky; top: 0; z-index: 2; }
+  h1 { font: 500 1.25rem/1.2 Georgia, serif; margin: 0; margin-inline-end: auto; }
+  h1 span { color: var(--gold); }
+  label { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.72); display: grid; gap: 4px; }
+  select { font: inherit; padding: 8px 10px; min-height: 40px; border-radius: 2px; border: 1px solid rgba(255,255,255,.3); background: #021a29; color: #fff; }
+  .seg { display: inline-flex; border: 1px solid rgba(255,255,255,.3); border-radius: 2px; overflow: hidden; }
+  .seg button { font: inherit; padding: 8px 14px; min-height: 40px; border: 0; background: transparent; color: #fff; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--gold); color: var(--deep); }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px; }
+  .col { display: grid; gap: 8px; min-width: 0; align-content: start; }
+  .col__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .col__t { font: 500 1.125rem Georgia, serif; }
+  .col__t small { display: block; font: .8125rem system-ui, sans-serif; color: var(--muted); }
+  .col a { color: var(--gold-ink); font-size: .875rem; }
+  .frame { position: relative; overflow: hidden; border: 1px solid var(--line); background: #fff; border-radius: 4px; }
+  .frame iframe { border: 0; display: block; transform-origin: 0 0; background: #fff; }
+  .phone .frame { width: 377px; margin-inline: auto; border-radius: 20px; border: 8px solid var(--deep); width: 391px; }
+  .note { grid-column: 1 / -1; font-size: .8125rem; color: var(--muted); margin: 0; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Savory &amp; Partners drafts <span>side by side</span></h1>
+  <label>Page <select id="page"></select></label>
+  <div class="seg" role="group" aria-label="View">
+    <button type="button" data-view="desktop" aria-pressed="true">Desktop</button>
+    <button type="button" data-view="phone" aria-pressed="false">Phone</button>
+  </div>
+</header>
+<main id="main">
+  <div class="col">
+    <div class="col__head"><p class="col__t">A · Current draft (polish)<small id="a-note">Same structure as the live site, refined</small></p><a id="a-open" href="#" target="_blank" rel="noopener">Open full page ↗</a></div>
+    <div class="frame"><iframe id="a" title="Current draft" loading="lazy"></iframe></div>
+  </div>
+  <div class="col">
+    <div class="col__head"><p class="col__t">B · New format<small>New page structure, menu and sections; same brand</small></p><a id="b-open" href="#" target="_blank" rel="noopener">Open full page ↗</a></div>
+    <div class="frame"><iframe id="b" title="New format" loading="lazy"></iframe></div>
+  </div>
+  <p class="note">Both versions are visual drafts with placeholder forms. Where the new format adds a page the current draft doesn't have, column A shows the nearest equivalent. Scroll inside each frame; open either one full screen to click through its menus.</p>
+</main>
+<script>
+  const BASE = location.pathname.replace(/compare\/?(index\.html)?$/, '');
+  const PAGES = [
+    ['Home', '', ''],
+    ['How we work', 'about', 'how-we-work', 'Nearest equivalent: About'],
+    ['About', 'about', 'about'],
+    ['Intelligence', 'intelligence/', 'intelligence/'],
+    ['Passport Index', 'intelligence/passport-index', 'intelligence/passport-index'],
+    ['Country page (Portugal)', 'programs/residency-by-investment/', 'countries/portugal/', 'Nearest equivalent: residency by investment overview'],
+    ['All countries', 'programs/citizenship-by-investment/', 'countries/', 'Nearest equivalent: citizenship by investment overview'],
+    ['Programme page (Grenada)', 'programs/citizenship-by-investment/grenada', 'programs/citizenship-by-investment/grenada'],
+    ['Closed programme (Spain)', 'programs/residency-by-investment/spain', 'programs/residency-by-investment/spain'],
+    ['Media & press', '', 'media-press', 'Nearest equivalent: home page "As seen on" strip'],
+    ['Contact', 'contact', 'contact'],
+  ];
+  const sel = document.getElementById('page');
+  PAGES.forEach(([t], i) => sel.add(new Option(t, i)));
+  const q = new URLSearchParams(location.search);
+  sel.value = Math.min(PAGES.length - 1, +q.get('p') || 0);
+  let view = q.get('view') === 'phone' ? 'phone' : 'desktop';
+  const a = document.getElementById('a'), b = document.getElementById('b');
+  function fit() {
+    for (const f of [a, b]) {
+      const box = f.parentElement;
+      if (view === 'phone') { f.style.width = '375px'; f.style.height = '760px'; f.style.transform = 'none'; box.style.height = '760px'; continue; }
+      const w = box.clientWidth, s = w / 1440, h = Math.max(520, window.innerHeight - 170);
+      f.style.width = '1440px'; f.style.height = `${h / s}px`; f.style.transform = `scale(${s})`; box.style.height = `${h}px`;
+    }
+  }
+  function load() {
+    const [, pa, pb, note] = PAGES[sel.value];
+    a.src = BASE + pa; b.src = BASE + 'v2/' + pb;
+    document.getElementById('a-open').href = BASE + pa;
+    document.getElementById('b-open').href = BASE + 'v2/' + pb;
+    document.getElementById('a-note').textContent = note || 'Same structure as the live site, refined';
+    document.getElementById('main').classList.toggle('phone', view === 'phone');
+    document.querySelectorAll('[data-view]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.view === view)));
+    history.replaceState(null, '', `?p=${sel.value}${view === 'phone' ? '&view=phone' : ''}`);
+    fit();
+  }
+  sel.addEventListener('change', load);
+  document.querySelectorAll('[data-view]').forEach((x) => x.addEventListener('click', () => { view = x.dataset.view; load(); }));
+  addEventListener('resize', fit);
+  load();
+</script>
+</body>
+</html>
