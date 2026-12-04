@@ -6,8 +6,8 @@
 .v2h .mainbar__inner { gap: var(--sp-5); }
 .v2h .mainnav__list { gap: 0; }
 .v2h .mainnav__link { font-family: var(--font-sans); font-size: .8125rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; padding-inline: var(--sp-3); }
-.v2h .brand-tag { display: none; }
-@media (min-width: 96rem) { .v2h .brand-tag { display: block; } }
+.v2h .brand-tag { display: flex; }
+@media (min-width: 64rem) and (max-width: 89.99rem) { .v2h .brand-tag { max-inline-size: 118px; font-size: .6875rem; line-height: 1.3; } }
 .v2h__search { display: none; place-items: center; inline-size: 44px; block-size: 44px; color: var(--white); border-radius: var(--radius-sm); transition: color var(--dur-fast) var(--ease-out); }
 .v2h__search:hover { color: var(--gold-300); }
 .v2h__cta { display: none; }
@@ -416,3 +416,54 @@ a:hover > .v2-arr, a:hover .v2-arr { transform: translateX(3px); }
 
 /* Headings on dark v2 sections */
 .v2-hero h1, .v2-sec--navy h2, .v2-sec--navy h3, .v2-sec--deep h2, .v2-cta h2, .v2-inl__t { color: var(--white); }
+
+/* Programme type pages */
+.v2-tfacts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); margin-block-start: var(--sp-5); color: var(--text-muted); font-size: var(--fs-small); }
+.v2-tfacts strong { font-family: var(--font-display); font-size: 1.75rem; font-weight: 500; color: var(--text); margin-inline-end: var(--sp-1); }
+.v2-subh { font-size: var(--fs-h4); margin-block: var(--sp-10) var(--sp-4); color: var(--text-muted); }
+.v2-prog--crest a { grid-template-columns: 40px 1fr auto; }
+.v2-prog--crest .v2-prog__crest { grid-row: 1 / 4; inline-size: 40px; block-size: 40px; object-fit: contain; }
+.v2-prog--crest .v2-prog__p { grid-column: 2; }
+.v2-prog--crest .badge { grid-column: 2; }
+.v2-prog--crest .v2-arr { grid-column: 3; }
+.v2-prog--crest .badge:empty, .v2-prog--crest span:empty:not(.v2-prog__crest) { display: none; }
+@media (min-width: 64rem) {
+  .v2-prog--crest a { grid-template-columns: 40px 1.4fr 1fr 140px 24px; }
+  .v2-prog--crest .v2-prog__crest { grid-row: auto; }
+  .v2-prog--crest .v2-prog__p, .v2-prog--crest .badge { grid-column: auto; }
+  .v2-prog--crest .badge { justify-self: start; }
+  .v2-prog--crest span:empty:not(.v2-prog__crest) { display: block; }
+  .v2-prog--crest .v2-arr { grid-column: auto; }
+}
+.v2-crit { list-style: none; padding: 0; display: grid; gap: var(--sp-5); counter-reset: c; }
+@media (min-width: 48rem) { .v2-crit { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64rem) { .v2-crit { grid-template-columns: repeat(3, 1fr); } }
+.v2-crit li { display: grid; align-content: start; gap: var(--sp-3); padding: var(--sp-8); background: var(--white); border: 1px solid var(--line-light); border-radius: var(--radius-md); }
+.v2-crit li::before { counter-increment: c; content: counter(c, decimal-leading-zero); font-size: .875rem; letter-spacing: .08em; color: var(--gold-ink); }
+.v2-crit h3 { font-size: var(--fs-h4); }
+.v2-crit p { color: var(--text-muted); font-size: .9375rem; }
+.v2-reading { list-style: none; padding: 0; border-block-start: 1px solid var(--line-light); }
+.v2-reading li { border-block-end: 1px solid var(--line-light); }
+.v2-reading a { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); padding-block: var(--sp-4); font-family: var(--font-display); font-size: 1.25rem; line-height: 1.3; }
+.v2-reading .v2-arr { color: var(--gold-ink); }
+.v2-inline { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Header with the 15-years badge: keep the menu on one line */
+.v2h .mainnav__link { white-space: nowrap; }
+@media (min-width: 64rem) and (max-width: 89.99rem) {
+  .v2h .brand img { inline-size: 128px; }
+  .v2h .mainbar__inner { gap: var(--sp-3); }
+  .v2h .mainnav__link { padding-inline: 7px; font-size: .71875rem; letter-spacing: .05em; }
+  .v2h .mainnav__chev { inline-size: 13px; block-size: 13px; }
+}
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .v2h__cta, .v2h__search { display: none !important; }
+  .v2h .brand img { inline-size: 116px; }
+  .v2h .brand-tag { max-inline-size: 104px; font-size: .625rem; }
+  .v2h .mainnav__link { padding-inline: 6px; font-size: .6875rem; letter-spacing: .03em; }
+}
+.v2h .brand-tag, .v2h__search { flex: none; }
+@media (min-width: 90rem) {
+  .v2h .brand-tag { max-inline-size: 168px; font-size: .75rem; }
+  .v2h .mainnav__link { padding-inline: 10px; letter-spacing: .06em; }
+}
